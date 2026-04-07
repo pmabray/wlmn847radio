@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WLMN 84.7 FM – The Beacon | Your Signal Through the Dark</title>
+  <meta name="description" content="WLMN 84.7 The Beacon — coastal community radio broadcasting from the shore since 1847. Music, dedications, local news and weather.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@400;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1b2d4f;
+      --navy2:  #253d63;
+      --sky:    #3a7bd5;
+      --gold:   #e8a020;
+      --red:    #c0392b;
+      --bg:     #f4f6f9;
+      --white:  #ffffff;
+      --text:   #2d3748;
+      --muted:  #718096;
+      --border: #d1d9e6;
+    }
+
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    /* ── ON AIR BAR ── */
+    .onair-bar {
+      background: var(--red);
+      color: white;
+      text-align: center;
+      padding: 7px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .onair-bar span { font-weight: 300; letter-spacing: 0.5px; margin-left: 10px; text-transform: none; }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      padding: 0 0 0 0;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-block { display: flex; align-items: baseline; gap: 10px; }
+    .logo-callsign {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .logo-freq {
+      font-size: 22px;
+      color: var(--gold);
+      font-weight: 700;
+      font-family: 'Roboto Condensed', sans-serif;
+    }
+    .logo-name {
+      font-size: 11px;
+      color: #9ab;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+    .header-tagline {
+      color: #8aa8cc;
+      font-size: 13px;
+      font-style: italic;
+      text-align: right;
+    }
+    .header-tagline strong { color: var(--gold); display: block; font-size: 11px; font-style: normal; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy2);
+      border-top: 2px solid var(--sky);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      padding: 0 24px;
+    }
+    nav a {
+      display: block;
+      padding: 13px 18px;
+      color: #b8cde8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+    nav a:hover, nav a.active { background: var(--sky); color: white; }
+    nav .nav-stream {
+      margin-left: auto;
+      background: var(--red);
+      color: white;
+      padding: 13px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    nav .nav-stream:hover { background: #a93226; }
+
+    /* ── LAYOUT ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .content-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 28px;
+    }
+    .content-wrap.wide {
+      grid-template-columns: 1fr;
+    }
+
+    /* ── CARDS / WIDGETS ── */
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .card-header {
+      background: var(--navy);
+      color: white;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-header .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      display: inline-block;
+      margin-right: 8px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .card-body { padding: 16px; }
+
+    /* ── NOW PLAYING ── */
+    .now-playing {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      background: #f0f4fa;
+      border-bottom: 1px solid var(--border);
+    }
+    .now-playing .track-art {
+      width: 52px; height: 52px;
+      background: var(--navy);
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 22px; flex-shrink: 0;
+    }
+    .now-playing .track-info { flex: 1; }
+    .now-playing .track-title { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+    .now-playing .track-artist { color: var(--muted); font-size: 13px; }
+    .now-playing .track-show { font-size: 11px; color: var(--sky); font-weight: 500; margin-top: 4px; }
+
+    /* ── NEWS TICKER ── */
+    .ticker-wrap {
+      background: var(--navy);
+      overflow: hidden;
+      padding: 8px 0;
+    }
+    .ticker-label {
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 12px;
+      letter-spacing: 1px;
+      float: left;
+      margin-right: 16px;
+    }
+    .ticker-text {
+      color: #cdd9ea;
+      font-size: 12px;
+      white-space: nowrap;
+      animation: ticker 30s linear infinite;
+      display: inline-block;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #2c5282 100%);
+      color: white;
+      padding: 36px 40px;
+      margin-bottom: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '84.7';
+      position: absolute;
+      right: -10px; top: -20px;
+      font-size: 160px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.04);
+      font-family: 'Roboto Condensed', sans-serif;
+      pointer-events: none;
+    }
+    .hero h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    .hero p { color: #9ab8d8; font-size: 14px; line-height: 1.7; max-width: 520px; }
+    .hero .hero-cta {
+      display: inline-block;
+      margin-top: 18px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 10px 22px;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      border-radius: 3px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* ── SCHEDULE TABLE ── */
+    .sched-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .sched-table th {
+      background: var(--navy);
+      color: white;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .sched-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .sched-table tr:hover td { background: #f0f4fa; }
+    .sched-table .time { color: var(--muted); font-weight: 500; white-space: nowrap; width: 90px; }
+    .sched-table .show-name { font-weight: 600; }
+    .sched-table .show-host { color: var(--muted); font-size: 12px; }
+    .sched-table .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .badge-live { background: #fed7d7; color: var(--red); }
+    .badge-re   { background: #e9ecf5; color: var(--navy); }
+    .badge-req  { background: #d4edda; color: #155724; }
+
+    .day-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 0;
+      overflow-x: auto;
+    }
+    .day-tab {
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+    .day-tab:hover { color: var(--sky); }
+    .day-tab.active { color: var(--sky); border-bottom-color: var(--sky); }
+    .day-sched { display: none; }
+    .day-sched.active { display: block; }
+
+    /* ── DEDICATIONS ── */
+    .dedication {
+      border-left: 3px solid var(--sky);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      background: #f8faff;
+      border-radius: 0 4px 4px 0;
+    }
+    .dedication .ded-from {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .dedication .ded-text { font-size: 14px; line-height: 1.65; }
+    .dedication .ded-footer {
+      font-size: 11px;
+      color: #b0b8c8;
+      margin-top: 8px;
+    }
+    .dedication .ded-song {
+      font-size: 12px;
+      color: var(--sky);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar .card-body { padding: 14px; }
+
+    .weather-widget {
+      text-align: center;
+      padding: 16px;
+      background: linear-gradient(180deg, #1b2d4f 0%, #253d63 100%);
+      color: white;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .weather-widget .temp { font-size: 42px; font-weight: 300; line-height: 1; }
+    .weather-widget .conditions { font-size: 12px; color: #9ab; margin-top: 4px; }
+    .weather-widget .location { font-size: 10px; color: #678; letter-spacing: 1px; margin-top: 2px; }
+
+    .upcoming-show { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+    .upcoming-show .show-time {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .upcoming-show .show-info { font-size: 13px; line-height: 1.4; }
+    .upcoming-show .show-info span { color: var(--muted); font-size: 12px; display: block; }
+
+    /* ── ADVERTISER ── */
+    .advertiser {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .advertiser:last-child { border-bottom: none; }
+    .advertiser .ad-logo {
+      width: 56px; height: 56px;
+      background: var(--navy);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .advertiser .ad-info { flex: 1; }
+    .advertiser .ad-name { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+    .advertiser .ad-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 4px; }
+    .advertiser .ad-phone { font-size: 12px; color: var(--sky); font-weight: 500; }
+
+    /* ── ABOUT ── */
+    .about-content { line-height: 1.85; color: var(--text); }
+    .about-content h2 { font-size: 20px; color: var(--navy); margin: 28px 0 12px; font-family: 'Roboto Condensed', sans-serif; }
+    .about-content h2:first-child { margin-top: 0; }
+    .about-content p { margin-bottom: 16px; font-size: 14px; }
+    .about-content .pull-quote {
+      border-left: 4px solid var(--gold);
+      padding: 12px 20px;
+      margin: 20px 0;
+      background: #f8f4ec;
+      font-style: italic;
+      color: var(--navy);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .staff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+    .staff-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .staff-card .staff-img {
+      height: 100px;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; color: #4a6d9c;
+    }
+    .staff-card .staff-info { padding: 12px 10px; }
+    .staff-card .staff-name { font-weight: 700; font-size: 13px; margin-bottom: 2px; }
+    .staff-card .staff-role { font-size: 11px; color: var(--muted); }
+
+    /* ── REQUEST FORM ── */
+    .request-form { max-width: 600px; }
+    .form-row { margin-bottom: 18px; }
+    .form-row label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .form-row input, .form-row textarea, .form-row select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: white;
+      transition: border 0.15s;
+    }
+    .form-row input:focus, .form-row textarea:focus {
+      outline: none;
+      border-color: var(--sky);
+    }
+    .form-row .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .form-row textarea { resize: vertical; min-height: 90px; }
+    .form-submit {
+      background: var(--navy);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: background 0.15s;
+    }
+    .form-submit:hover { background: var(--sky); }
+
+    /* ── SIGNAL PAGE ── */
+    #page-signal {
+      background: #000;
+      min-height: 100vh;
+      color: #00ff41;
+      font-family: 'Courier New', monospace;
+    }
+    .signal-screen {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 60px 30px;
+    }
+    .signal-header {
+      border-bottom: 1px solid #00ff4133;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+    .signal-label { font-size: 10px; letter-spacing: 4px; color: #00ff4166; }
+    .signal-title { font-size: 28px; font-weight: bold; margin: 8px 0; }
+    .signal-body { font-size: 13px; line-height: 2; color: #aaffcc; }
+    .signal-body p { margin-bottom: 16px; }
+    .signal-coords {
+      border: 1px solid #00ff4133;
+      padding: 20px;
+      margin: 24px 0;
+      background: rgba(0,255,65,0.03);
+    }
+    .signal-coords .coord-label { font-size: 10px; color: #00ff4166; letter-spacing: 3px; margin-bottom: 12px; }
+    .signal-coords .coord { font-size: 16px; color: #00ff41; margin-bottom: 6px; }
+    .signal-blink { animation: blink 1.2s step-end infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: #6a84a0;
+      padding: 28px 24px;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; margin-bottom: 24px; }
+    .footer-col h4 { color: #9ab; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .footer-col p, .footer-col a { font-size: 12px; color: #5a7490; line-height: 1.9; display: block; text-decoration: none; }
+    .footer-col a:hover { color: #9ab; }
+    .footer-bottom {
+      border-top: 1px solid #253d63;
+      padding-top: 16px;
+      font-size: 11px;
+      color: #3a5272;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ── RESPONSE MESSAGE ── */
+    .response-msg {
+      display: none;
+      padding: 18px;
+      border-radius: 4px;
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .response-msg.success {
+      background: #0d1b2a;
+      color: #7ec8a0;
+      border-left: 3px solid #2dcc70;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+    .response-msg.normal {
+      background: #e8f4e8;
+      color: #2d6a4f;
+      border-left: 3px solid #52b788;
+    }
+
+    /* ── MISC ── */
+    .section-title {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .content-wrap { grid-template-columns: 1fr; }
+      .staff-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ON AIR BAR -->
+<div class="onair-bar">
+  ● ON AIR NOW <span>The Overnight — Requests Open · 84.7 FM · wlmn847radio.com</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-block">
+      <div>
+        <span class="logo-callsign">WLMN</span>
+        <span class="logo-freq"> 84.7</span>
+        <span class="logo-name">The Beacon · Coastal Community Radio</span>
+      </div>
+    </div>
+    <div class="header-tagline">
+      <strong>Your Signal Through the Dark</strong>
+      Serving the coast since 1847
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a onclick="showPage('schedule')" id="nav-schedule">Schedule</a>
+    <a onclick="showPage('dedications')" id="nav-dedications">Dedications</a>
+    <a onclick="showPage('advertisers')" id="nav-advertisers">Our Sponsors</a>
+    <a onclick="showPage('about')" id="nav-about">About WLMN</a>
+    <a onclick="showPage('request')" id="nav-request">Song Request</a>
+    <a class="nav-stream" onclick="alert('Stream temporarily offline. Transmission resumes at dawn.')">▶ STREAM LIVE</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════ HOME -->
+<div class="page active" id="page-home">
+
+  <div style="background:white; border-bottom:1px solid var(--border);">
+    <div style="max-width:1100px; margin:0 auto; padding:0 24px; overflow:hidden;">
+      <div class="ticker-wrap" style="margin:0 -24px; padding:8px 24px;">
+        <span class="ticker-label">NEWS</span>
+        <span class="ticker-text">
+          Coastal fog advisory in effect through Thursday morning &nbsp;·&nbsp;
+          WLMN 84.7 Listener Appreciation Night — Friday at the Shore Club &nbsp;·&nbsp;
+          The Overnight marathon continues all week: requests open at midnight &nbsp;·&nbsp;
+          Harbour Road construction update: Main St. resumes normal traffic flow Monday &nbsp;·&nbsp;
+          Lost & Found: One brass compass recovered near Pier 4 — call the station to claim
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    <div class="main">
+      <!-- Hero -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="hero">
+          <h1>Welcome to The Beacon</h1>
+          <p>WLMN 84.7 has been broadcasting from this stretch of coast for longer than any of us can remember. We play what matters. We say what needs saying. And we keep the signal going through every storm.</p>
+          <button class="hero-cta" onclick="showPage('request')">Send a Dedication →</button>
+        </div>
+        <div class="now-playing">
+          <div class="track-art">♪</div>
+          <div class="track-info">
+            <div class="track-title">The Lake Isle of Innisfree (Reading)</div>
+            <div class="track-artist">W.B. Yeats — Archive Recording, 1934</div>
+            <div class="track-show">Now on: The Overnight — midnight–6am</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent News -->
+      <div class="section-title">Station News</div>
+
+      <div class="card">
+        <div class="card-header">LATEST FROM THE BEACON</div>
+        <div class="card-body">
+          <div style="padding:12px 0; border-bottom:1px solid var(--border);">
+            <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">NOV 14 · STATION NEWS</div>
+            <div style="font-weight:600; font-size:14px; margin-bottom:6px;">Saturday Night Programming Returns to Full Schedule</div>
+            <div style="font-size:13px; color:var(--muted); line-height:1.65;">After two weeks of storm-related disruptions, our Saturday evening lineup returns to its full five-show rotation this week. Lantern Hour kicks off at 8pm sharp. Don't miss the live session at 10.</div>
+          </div>
+          <div style="padding:12px 0; border-bottom:1px solid var(--border);">
+            <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">NOV 9 · COMMUNITY</div>
+            <div style="font-weight:600; font-size:14px; margin-bottom:6px;">Listener Count Hits New High — Thank You, Coast</div>
+            <div style="font-size:13px; color:var(--muted); line-height:1.65;">Something has been drawing new listeners to the frequency lately. We don't know what it is, and we're not asking. The signal reaches whoever needs it.</div>
+          </div>
+          <div style="padding:12px 0;">
+            <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">OCT 31 · SPECIAL PROGRAMMING</div>
+            <div style="font-weight:600; font-size:14px; margin-bottom:6px;">The Archive Hour: Lost Broadcasts from 1923–1961</div>
+            <div style="font-size:13px; color:var(--muted); line-height:1.65;">Our annual all-night archive special returns. Dr. A. Voss presents recovered recordings from the station's earliest transmissions. Some frequencies you can only hear once.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="card">
+        <div class="card-header">COASTAL WEATHER</div>
+        <div class="card-body" style="padding:0;">
+          <div class="weather-widget">
+            <div class="temp">54°</div>
+            <div class="conditions">Overcast · Wind NNE 12 mph</div>
+            <div class="location">COASTAL STATION · 84.7 FM</div>
+          </div>
+          <div style="padding:10px 14px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--border);">
+            Visibility: 3.2 miles &nbsp;·&nbsp; Humidity: 81%
+          </div>
+          <div style="padding:10px 14px; font-size:12px; color:var(--muted);">
+            Fog advisory in effect.<br>Marine conditions: rough.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="dot"></span>UP NEXT TODAY</div>
+        <div class="card-body">
+          <div class="upcoming-show">
+            <div class="show-time">6:00 AM</div>
+            <div class="show-info">Morning Harbour<span>with Jan Aldric</span></div>
+          </div>
+          <div class="upcoming-show">
+            <div class="show-time">9:00 AM</div>
+            <div class="show-info">Coastal Drive<span>Music & Traffic</span></div>
+          </div>
+          <div class="upcoming-show">
+            <div class="show-time">12:00 PM</div>
+            <div class="show-info">Shore Lunch Hour<span>Requests & Dedications</span></div>
+          </div>
+          <div class="upcoming-show">
+            <div class="show-time">3:00 PM</div>
+            <div class="show-info">Afternoon Swells<span>with Cass Merrow</span></div>
+          </div>
+          <div class="upcoming-show">
+            <div class="show-time">6:00 PM</div>
+            <div class="show-info">Evening Signal<span>News & Community</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">RECENT DEDICATIONS</div>
+        <div class="card-body" style="padding:12px 14px;">
+          <div style="font-size:13px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px; line-height:1.6;">
+            <em>"For my grandmother, who kept the window lit every night he was at sea."</em>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">— M.H. · Song: <span style="color:var(--sky);">Lighthouse</span></div>
+          </div>
+          <div style="font-size:13px; line-height:1.6;">
+            <em>"To everyone who finds their way to the right frequency."</em>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">— Anonymous · Song: <span style="color:var(--sky);">The Signal</span></div>
+          </div>
+          <div style="text-align:center; margin-top:12px;">
+            <a onclick="showPage('dedications')" style="font-size:12px; color:var(--sky); cursor:pointer; text-decoration:underline;">View all dedications →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════ SCHEDULE -->
+<div class="page" id="page-schedule">
+  <div class="content-wrap wide">
+    <div class="section-title">Programming Schedule</div>
+
+    <div class="card">
+      <div class="card-header">WEEKLY SCHEDULE — WLMN 84.7</div>
+      <div class="day-tabs">
+        <div class="day-tab active" onclick="showDay('mon', this)">Monday</div>
+        <div class="day-tab" onclick="showDay('tue', this)">Tuesday</div>
+        <div class="day-tab" onclick="showDay('wed', this)">Wednesday</div>
+        <div class="day-tab" onclick="showDay('thu', this)">Thursday</div>
+        <div class="day-tab" onclick="showDay('fri', this)">Friday</div>
+        <div class="day-tab" onclick="showDay('sat', this)">Saturday</div>
+        <div class="day-tab" onclick="showDay('sun', this)">Sunday</div>
+      </div>
+
+      <!-- MON–FRI: standard weekday -->
+      <div class="day-sched active" id="day-mon">
+        <table class="sched-table">
+          <thead><tr><th>Time</th><th>Show</th><th>Host</th><th>Format</th></tr></thead>
+          <tbody>
+            <tr><td class="time">6:00 AM</td><td><div class="show-name">Morning Harbour</div></td><td class="show-host">Jan Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">9:00 AM</td><td><div class="show-name">Coastal Drive</div></td><td class="show-host">Studio Mix</td><td><span class="badge badge-re">AUTO</span></td></tr>
+            <tr><td class="time">12:00 PM</td><td><div class="show-name">Shore Lunch Hour</div></td><td class="show-host">Various</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+            <tr><td class="time">3:00 PM</td><td><div class="show-name">Afternoon Swells</div></td><td class="show-host">Cass Merrow</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">6:00 PM</td><td><div class="show-name">Evening Signal</div><div class="show-host">News, weather, community</div></td><td class="show-host">R. Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">8:00 PM</td><td><div class="show-name">Deep Coast</div></td><td class="show-host">DJ Reef</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">12:00 AM</td><td><div class="show-name">The Overnight</div><div class="show-host">Requests open all night</div></td><td class="show-host">Auto</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="day-sched" id="day-tue">
+        <table class="sched-table">
+          <thead><tr><th>Time</th><th>Show</th><th>Host</th><th>Format</th></tr></thead>
+          <tbody>
+            <tr><td class="time">6:00 AM</td><td><div class="show-name">Morning Harbour</div></td><td class="show-host">Jan Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">9:00 AM</td><td><div class="show-name">Coastal Drive</div></td><td class="show-host">Studio Mix</td><td><span class="badge badge-re">AUTO</span></td></tr>
+            <tr><td class="time">12:00 PM</td><td><div class="show-name">Shore Lunch Hour</div></td><td class="show-host">Various</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+            <tr><td class="time">3:00 PM</td><td><div class="show-name">Afternoon Swells</div></td><td class="show-host">Cass Merrow</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">6:00 PM</td><td><div class="show-name">Harbour Sessions</div><div class="show-host">Local artists, live in studio</div></td><td class="show-host">M. Voss</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">9:00 PM</td><td><div class="show-name">The Archive Hour</div><div class="show-host">Recovered recordings and oral history</div></td><td class="show-host">Dr. A. Voss</td><td><span class="badge badge-re">RECORDED</span></td></tr>
+            <tr><td class="time">12:00 AM</td><td><div class="show-name">The Overnight</div></td><td class="show-host">Auto</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="day-sched" id="day-wed">
+        <table class="sched-table">
+          <thead><tr><th>Time</th><th>Show</th><th>Host</th><th>Format</th></tr></thead>
+          <tbody>
+            <tr><td class="time">6:00 AM</td><td><div class="show-name">Morning Harbour</div></td><td class="show-host">Jan Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">9:00 AM</td><td><div class="show-name">Coastal Drive</div></td><td class="show-host">Studio Mix</td><td><span class="badge badge-re">AUTO</span></td></tr>
+            <tr><td class="time">12:00 PM</td><td><div class="show-name">Shore Lunch Hour</div></td><td class="show-host">Various</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+            <tr><td class="time">3:00 PM</td><td><div class="show-name">Afternoon Swells</div></td><td class="show-host">Cass Merrow</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">6:00 PM</td><td><div class="show-name">Evening Signal</div></td><td class="show-host">R. Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">9:00 PM</td><td><div class="show-name">Frequency Unknown</div><div class="show-host">Experimental and archival signal music</div></td><td class="show-host">Various</td><td><span class="badge badge-re">RECORDED</span></td></tr>
+            <tr><td class="time">12:00 AM</td><td><div class="show-name">The Overnight</div></td><td class="show-host">Auto</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="day-sched" id="day-thu">
+        <table class="sched-table">
+          <thead><tr><th>Time</th><th>Show</th><th>Host</th><th>Format</th></tr></thead>
+          <tbody>
+            <tr><td class="time">6:00 AM</td><td><div class="show-name">Morning Harbour</div></td><td class="show-host">Jan Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">9:00 AM</td><td><div class="show-name">Coastal Drive</div></td><td class="show-host">Studio Mix</td><td><span class="badge badge-re">AUTO</span></td></tr>
+            <tr><td class="time">12:00 PM</td><td><div class="show-name">Shore Lunch Hour</div></td><td class="show-host">Various</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+            <tr><td class="time">3:00 PM</td><td><div class="show-name">Afternoon Swells</div></td><td class="show-host">Cass Merrow</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">6:00 PM</td><td><div class="show-name">The Beacon Interview</div><div class="show-host">Long-form conversation</div></td><td class="show-host">Various</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">8:00 PM</td><td><div class="show-name">Open Water</div><div class="show-host">Ambient and instrumental</div></td><td class="show-host">Studio</td><td><span class="badge badge-re">AUTO</span></td></tr>
+            <tr><td class="time">12:00 AM</td><td><div class="show-name">The Overnight</div></td><td class="show-host">Auto</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="day-sched" id="day-fri">
+        <table class="sched-table">
+          <thead><tr><th>Time</th><th>Show</th><th>Host</th><th>Format</th></tr></thead>
+          <tbody>
+            <tr><td class="time">6:00 AM</td><td><div class="show-name">Morning Harbour</div></td><td class="show-host">Jan Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">9:00 AM</td><td><div class="show-name">Coastal Drive</div></td><td class="show-host">Studio Mix</td><td><span class="badge badge-re">AUTO</span></td></tr>
+            <tr><td class="time">12:00 PM</td><td><div class="show-name">Shore Lunch Hour</div></td><td class="show-host">Various</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+            <tr><td class="time">3:00 PM</td><td><div class="show-name">Afternoon Swells</div></td><td class="show-host">Cass Merrow</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">6:00 PM</td><td><div class="show-name">Friday Evening</div><div class="show-host">End of week mix and requests</div></td><td class="show-host">R. Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">9:00 PM</td><td><div class="show-name">Night Frequency</div><div class="show-host">The week's best finds</div></td><td class="show-host">DJ Reef</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">12:00 AM</td><td><div class="show-name">The Overnight</div></td><td class="show-host">Auto</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SATURDAY: hidden acrostic L·I·G·H·T in show titles 8pm–midnight -->
+      <div class="day-sched" id="day-sat">
+        <table class="sched-table">
+          <thead><tr><th>Time</th><th>Show</th><th>Host</th><th>Format</th></tr></thead>
+          <tbody>
+            <tr><td class="time">6:00 AM</td><td><div class="show-name">Morning Harbour</div></td><td class="show-host">Jan Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">9:00 AM</td><td><div class="show-name">Coastal Drive</div></td><td class="show-host">Studio Mix</td><td><span class="badge badge-re">AUTO</span></td></tr>
+            <tr><td class="time">12:00 PM</td><td><div class="show-name">Shore Lunch Hour</div></td><td class="show-host">Various</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+            <tr><td class="time">3:00 PM</td><td><div class="show-name">Weekend Swells</div></td><td class="show-host">Cass Merrow</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">6:00 PM</td><td><div class="show-name">Evening Signal</div></td><td class="show-host">R. Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <!-- ACROSTIC BEGINS: L I G H T -->
+            <tr><td class="time">8:00 PM</td><td><div class="show-name">Lantern Hour</div><div class="show-host">Acoustic and folk — the week's best</div></td><td class="show-host">Margot Cole</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">9:00 PM</td><td><div class="show-name">Inland Tides</div><div class="show-host">New releases from the interior coast</div></td><td class="show-host">DJ Reef</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">10:00 PM</td><td><div class="show-name">Ghost Coast Sessions</div><div class="show-host">Live in-studio performance</div></td><td class="show-host">Various Artists</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">11:00 PM</td><td><div class="show-name">Harbour Frequency</div><div class="show-host">Deep cuts and slow signals</div></td><td class="show-host">Cal Morrow</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">12:00 AM</td><td><div class="show-name">The Overnight</div><div class="show-host">Requests open — signal stays on</div></td><td class="show-host">Auto</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+          </tbody>
+        </table>
+        <div style="padding:10px 16px; font-size:11px; color:var(--muted); background:#f8f9fb; border-top:1px solid var(--border);">
+          Saturday night programming runs uninterrupted 8pm–6am. Signal strength permitting.
+        </div>
+      </div>
+
+      <div class="day-sched" id="day-sun">
+        <table class="sched-table">
+          <thead><tr><th>Time</th><th>Show</th><th>Host</th><th>Format</th></tr></thead>
+          <tbody>
+            <tr><td class="time">8:00 AM</td><td><div class="show-name">Sunday Morning Signal</div><div class="show-host">Quiet start to the week</div></td><td class="show-host">Jan Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">11:00 AM</td><td><div class="show-name">The Archive Hour</div><div class="show-host">Recovered recordings, oral history</div></td><td class="show-host">Dr. A. Voss</td><td><span class="badge badge-re">RECORDED</span></td></tr>
+            <tr><td class="time">2:00 PM</td><td><div class="show-name">Coastal Afternoon</div></td><td class="show-host">Studio Mix</td><td><span class="badge badge-re">AUTO</span></td></tr>
+            <tr><td class="time">6:00 PM</td><td><div class="show-name">Evening Signal</div></td><td class="show-host">R. Aldric</td><td><span class="badge badge-live">LIVE</span></td></tr>
+            <tr><td class="time">9:00 PM</td><td><div class="show-name">Open Water</div></td><td class="show-host">Studio</td><td><span class="badge badge-re">AUTO</span></td></tr>
+            <tr><td class="time">12:00 AM</td><td><div class="show-name">The Overnight</div></td><td class="show-host">Auto</td><td><span class="badge badge-req">REQUESTS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="font-size:12px; color:var(--muted); margin-top:10px; padding:0 4px;">
+      All times local. Schedule subject to change during weather events. For up-to-date information, tune to 84.7 FM.
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════ DEDICATIONS -->
+<div class="page" id="page-dedications">
+  <div class="content-wrap">
+    <div class="main">
+      <div class="section-title">Listener Dedications</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:20px;">Dedications air nightly during The Overnight (midnight–6am) and Shore Lunch Hour (noon–3pm). Submit yours using the <a onclick="showPage('request')" style="color:var(--sky); cursor:pointer;">Song Request form</a>.</p>
+
+      <!-- WATCHER LAYER:
+           Hidden in each dedication is a number styled in a barely-distinct color (#c8a94a vs #718096).
+           The four numbers: 35 · 75 · 52 · 06 — fragments of Hook Head coordinates (52.1236°N, 6.9317°W)
+           and Cape Hatteras (35.2506°N, 75.5285°W).
+           A Watcher who notices the color anomaly extracts: 35, 75, 52, 06.
+      -->
+
+      <div class="dedication">
+        <div class="ded-from">From: M.H. — posted 3 days ago</div>
+        <div class="ded-text">For my father, who spent <span style="color:#c8a94a;">35</span> years on the water and never once stopped watching the horizon. He said a lighthouse doesn't ask to be seen — it just keeps showing up. I think about that every time the fog comes in.</div>
+        <div class="ded-song">Requesting: "The Keeper" by Cold Harbour</div>
+        <div class="ded-footer">Aired: Thursday midnight · Shore Lunch Hour encore Friday</div>
+      </div>
+
+      <div class="dedication">
+        <div class="ded-from">From: T.B. — posted 5 days ago</div>
+        <div class="ded-text">To my crew from the <span style="color:#c8a94a;">75</span>-day voyage — you know who you are. We got lost on purpose and found something better. The map we were given turned out to be something else entirely. See you at the next crossing.</div>
+        <div class="ded-song">Requesting: "Navigation" by The Inlet</div>
+        <div class="ded-footer">Aired: Tuesday 1am</div>
+      </div>
+
+      <div class="dedication">
+        <div class="ded-from">From: Anonymous — posted 1 week ago</div>
+        <div class="ded-text">For <span style="color:#c8a94a;">52</span> years my grandmother lit a candle in the window every night until the last ship came home. She never explained it. When I asked, she said: some things you do because you know the dark is listening, and you want it to know you're not afraid.</div>
+        <div class="ded-song">Requesting: "What the Flame Keeps" — any version</div>
+        <div class="ded-footer">Aired: Saturday 11pm during Harbour Frequency</div>
+      </div>
+
+      <div class="dedication">
+        <div class="ded-from">From: C.R. — posted 2 weeks ago</div>
+        <div class="ded-text">To everyone who found the frequency on purpose. You know what I mean. There are only <span style="color:#c8a94a;">06</span> degrees of separation between any two people who were meant to find each other, and I think the signal does most of the work. Grateful to be tuned in.</div>
+        <div class="ded-song">Requesting: "Signal and Return" — The Overnight archive, 1961</div>
+        <div class="ded-footer">Aired: Sunday midnight</div>
+      </div>
+
+      <div class="dedication">
+        <div class="ded-from">From: P.V. — posted 3 weeks ago</div>
+        <div class="ded-text">For my mother, who always said the stars were just lighthouses built by people who ran out of land. She's been gone three years now and I still look up when I'm at sea. I think she'd like knowing the station is still on.</div>
+        <div class="ded-song">Requesting: anything by The Four Roles (if you have it)</div>
+        <div class="ded-footer">Aired: Wednesday 2am</div>
+      </div>
+
+      <div class="dedication">
+        <div class="ded-from">From: Anonymous — posted 1 month ago</div>
+        <div class="ded-text">For the ones who kept the flame going in the years when no one was watching. You know the truth about echoes: nothing you send outward is ever truly lost. It just travels until it finds somewhere to return to. Keep transmitting.</div>
+        <div class="ded-song">Requesting: "The Overnight" (station ID version)</div>
+        <div class="ded-footer">Aired: Friday 12:47am</div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="card">
+        <div class="card-header">SEND A DEDICATION</div>
+        <div class="card-body">
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px; line-height:1.65;">Dedications air during The Overnight (midnight–6am) and Shore Lunch Hour. We read every one.</p>
+          <button class="form-submit" style="width:100%;" onclick="showPage('request')">Submit a Dedication →</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">DEDICATION HOURS</div>
+        <div class="card-body">
+          <div style="font-size:13px; line-height:2; color:var(--text);">
+            Shore Lunch Hour<br>
+            <span style="color:var(--muted); font-size:12px;">Mon–Fri · Noon–3pm</span><br>
+            The Overnight<br>
+            <span style="color:var(--muted); font-size:12px;">Daily · Midnight–6am</span><br>
+            Harbour Frequency<br>
+            <span style="color:var(--muted); font-size:12px;">Saturday · 11pm–Midnight</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════ ADVERTISERS -->
+<div class="page" id="page-advertisers">
+  <div class="content-wrap wide">
+    <div class="section-title">Our Community Sponsors</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:24px;">WLMN 84.7 is supported by local businesses and community members who believe in independent coastal radio. To become a sponsor, contact us at <a href="mailto:sponsors@wlmn847radio.com" style="color:var(--sky);">sponsors@wlmn847radio.com</a>.</p>
+
+    <!-- ENGINEER LAYER:
+         Three phone numbers. Last 4 digits: 0004, 0006, 0007.
+         4 + 6 + 7 = 17 = SEVENTEEN.
+         The names and ad copy are mundane. The digits hide in plain sight.
+    -->
+
+    <div class="card">
+      <div class="card-body">
+
+        <div class="advertiser">
+          <div class="ad-logo">⚓</div>
+          <div class="ad-info">
+            <div class="ad-name">Aldric Marine & Supply Co.</div>
+            <div class="ad-desc">Coastal outfitting since the last century. Rope, rigging, navigation instruments, lamp oil, and general marine supplies. If you need it on the water, we carry it. Family owned and operated — four generations on this shore.</div>
+            <div class="ad-phone">📞 (555) 012-0004 &nbsp;·&nbsp; Pier District, Unit 4 &nbsp;·&nbsp; Mon–Sat 7am–6pm</div>
+          </div>
+        </div>
+
+        <div class="advertiser">
+          <div class="ad-logo">🏨</div>
+          <div class="ad-info">
+            <div class="ad-name">Coastal Beacon Motel</div>
+            <div class="ad-desc">Comfortable rooms with harbour views. The Beacon Motel has welcomed travellers since 1962. Whether you're here for the water or the quiet, we'll keep the light on for you. Free continental breakfast. Pet-friendly upon request.</div>
+            <div class="ad-phone">📞 (555) 334-0006 &nbsp;·&nbsp; Shore Rd. at Harbour St. &nbsp;·&nbsp; Front desk 24 hrs</div>
+          </div>
+        </div>
+
+        <div class="advertiser">
+          <div class="ad-logo">🕯</div>
+          <div class="ad-info">
+            <div class="ad-name">Voss Chandlery & Dry Goods</div>
+            <div class="ad-desc">Old-fashioned general store serving the coastal community. Candles, cordage, preserves, hardware, and curiosities. We stock items you won't find on the mainland. The Voss family has been keeping this town supplied through every storm since anyone can remember.</div>
+            <div class="ad-phone">📞 (555) 778-0007 &nbsp;·&nbsp; 7 Keeper's Lane &nbsp;·&nbsp; Tue–Sun, dawn to dusk</div>
+          </div>
+        </div>
+
+        <div class="advertiser">
+          <div class="ad-logo">⚕</div>
+          <div class="ad-info">
+            <div class="ad-name">Shore Clinic — Dr. F. Morrow, MD</div>
+            <div class="ad-desc">General practice serving the coastal community. Walk-ins welcome Tuesday and Thursday. Telehealth available for remote fishing communities. We're here when the mainland is too far.</div>
+            <div class="ad-phone">📞 (555) 490-2211 &nbsp;·&nbsp; 12 Harbourview Rd. &nbsp;·&nbsp; Mon–Fri 8am–5pm</div>
+          </div>
+        </div>
+
+        <div class="advertiser">
+          <div class="ad-logo">☕</div>
+          <div class="ad-info">
+            <div class="ad-name">Lantern Coffee & Provisions</div>
+            <div class="ad-desc">Good coffee, good people, good signal. We've been WLMN listeners since the beginning and proud to sponsor independent coastal radio. Come in and find something worth talking about.</div>
+            <div class="ad-phone">📞 (555) 203-8847 &nbsp;·&nbsp; 1 Beacon Square &nbsp;·&nbsp; Daily 5am–3pm</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════ ABOUT -->
+<div class="page" id="page-about">
+  <div class="content-wrap">
+    <div class="main">
+      <div class="section-title">About WLMN 84.7 The Beacon</div>
+      <div class="about-content">
+
+        <h2>Our History</h2>
+        <p>WLMN 84.7 has been transmitting from this stretch of coastline longer than most residents can trace in their own family histories. The station's founding records were lost in the fire of 1923, but oral history places the first broadcast sometime in the early part of the last century — a voice reading weather reports and tide conditions to fishing crews who were too far out to see the shore.</p>
+
+        <p>The frequency was chosen deliberately. 84.7 reaches where other signals don't. On clear nights it can be received more than two hundred miles offshore. On certain atmospheric conditions — which the old engineers called "open water" — the range is considerably further. The station's engineers have never fully explained this. They stopped trying in the 1950s and simply kept transmitting.</p>
+
+        <div class="pull-quote">
+          "We don't ask who's listening. We trust that whoever the signal reaches is exactly who it was meant to reach."
+          <div style="font-size:12px; font-style:normal; margin-top:8px; color:#7a6a50;">— Jan Aldric, Station Director, WLMN 84.7</div>
+        </div>
+
+        <h2>The Founding Family</h2>
+        <p>The Aldric family has been associated with WLMN since its earliest days, though the connection predates the station itself. The family settled on this coastline following the great storm of 1847, which drove three vessels onto the rocks in a single night. It was the Aldric matriarch — her first name has been lost to record — who kept the lantern burning through all three nights of the storm, long after the lighthouse keeper had retreated inland.</p>
+
+        <!-- FLAMEKEEPER LAYER:
+             This paragraph directly mirrors the language of the Flamekeeper's clue (What the Flame Remembers).
+             "She lit the flame not because she wanted to be seen, but because she knew the dark would return the light."
+             A Flamekeeper reading this will feel the resonance with their own transmission immediately.
+             The final question is the closing question from their poem — never answered, just asked again.
+        -->
+        <p>She lit the lantern not because she wanted to be seen, but because she understood something the official keepers had forgotten: the darkness does not consume light. It returns it. Everything you send outward comes back to you, changed only slightly by the distance it has traveled. She kept the flame because she knew the sea would send it back to the ships that needed it.</p>
+
+        <p>Her descendants have operated businesses on this coast ever since — the chandlery, the marine supply, the motel. And one of them, eventually, took over the radio station. The frequency changed. The principle didn't.</p>
+
+        <p>We have been asked, over the years, what the station's founding philosophy is. The answer is the same as it has always been, and it is a question we have never fully answered: <em>what is the word for what the world does with what you give it?</em></p>
+
+        <h2>Our Team</h2>
+        <div class="staff-grid">
+          <div class="staff-card">
+            <div class="staff-img">👤</div>
+            <div class="staff-info">
+              <div class="staff-name">Jan Aldric</div>
+              <div class="staff-role">Station Director &amp; Morning Host</div>
+            </div>
+          </div>
+          <div class="staff-card">
+            <div class="staff-img">👤</div>
+            <div class="staff-info">
+              <div class="staff-name">Cass Merrow</div>
+              <div class="staff-role">Afternoon Drive Host</div>
+            </div>
+          </div>
+          <div class="staff-card">
+            <div class="staff-img">👤</div>
+            <div class="staff-info">
+              <div class="staff-name">Dr. A. Voss</div>
+              <div class="staff-role">Archive Hour — Tuesdays &amp; Sundays</div>
+            </div>
+          </div>
+          <div class="staff-card">
+            <div class="staff-img">👤</div>
+            <div class="staff-info">
+              <div class="staff-name">R. Aldric</div>
+              <div class="staff-role">Evening Signal Host</div>
+            </div>
+          </div>
+          <div class="staff-card">
+            <div class="staff-img">👤</div>
+            <div class="staff-info">
+              <div class="staff-name">Margot Cole</div>
+              <div class="staff-role">Lantern Hour — Saturdays</div>
+            </div>
+          </div>
+          <div class="staff-card">
+            <div class="staff-img">👤</div>
+            <div class="staff-info">
+              <div class="staff-name">Cal Morrow</div>
+              <div class="staff-role">Harbour Frequency — Sat. nights</div>
+            </div>
+          </div>
+        </div>
+
+        <h2>Signal Reach</h2>
+        <p>WLMN 84.7 broadcasts at 4.7 kilowatts from an antenna located on the north headland, elevation 312 feet above sea level. The transmitter has been in continuous operation since 1961, replacing the original equipment which ran from the station's founding until the fire. Our signal is receivable across the full coastal region and, on clear nights, well beyond.</p>
+        <p>We do not maintain a social media presence. We have found that those who are meant to find the frequency do so without being told where to look.</p>
+
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="card">
+        <div class="card-header">STATION FACTS</div>
+        <div class="card-body">
+          <table style="width:100%; font-size:12px; border-collapse:collapse;">
+            <tr><td style="padding:5px 0; color:var(--muted);">Frequency</td><td style="padding:5px 0; font-weight:600;">84.7 FM</td></tr>
+            <tr><td style="padding:5px 0; color:var(--muted);">Power</td><td style="padding:5px 0; font-weight:600;">4.7 kW</td></tr>
+            <tr><td style="padding:5px 0; color:var(--muted);">Est.</td><td style="padding:5px 0; font-weight:600;">1847</td></tr>
+            <tr><td style="padding:5px 0; color:var(--muted);">Format</td><td style="padding:5px 0; font-weight:600;">Community / Coastal</td></tr>
+            <tr><td style="padding:5px 0; color:var(--muted);">Antenna</td><td style="padding:5px 0; font-weight:600;">North Headland, 312 ft</td></tr>
+            <tr><td style="padding:5px 0; color:var(--muted);">Broadcast</td><td style="padding:5px 0; font-weight:600;">24 hrs / 7 days</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">CONTACT</div>
+        <div class="card-body">
+          <div style="font-size:12px; line-height:2; color:var(--text);">
+            Studio Line<br>
+            <span style="color:var(--sky);">(555) 847-0000</span><br>
+            Requests &amp; Dedications<br>
+            <span style="color:var(--sky);">requests@wlmn847radio.com</span><br>
+            General<br>
+            <span style="color:var(--sky);">contact@wlmn847radio.com</span><br>
+            <br>
+            <span style="color:var(--muted);">1 Beacon Headland Rd.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════ REQUEST FORM -->
+<div class="page" id="page-request">
+  <div class="content-wrap">
+    <div class="main">
+      <div class="section-title">Song Request &amp; Dedication</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:24px; line-height:1.7;">Requests air during The Overnight (midnight–6am) and Shore Lunch Hour. We read every dedication on air. Fill in as much or as little as you like.</p>
+
+      <div class="card">
+        <div class="card-header">SUBMIT A REQUEST</div>
+        <div class="card-body">
+          <form class="request-form" onsubmit="handleRequest(event)">
+            <div class="form-row">
+              <label>Your Name</label>
+              <input type="text" placeholder="How should we address you on air?">
+            </div>
+            <div class="form-row">
+              <label>Song Title</label>
+              <input type="text" id="req-song" placeholder="What would you like us to play?">
+            </div>
+            <div class="form-row">
+              <label>Artist (if known)</label>
+              <input type="text" placeholder="Leave blank if you're not sure — we'll find it">
+            </div>
+            <div class="form-row">
+              <label>Dedication Message</label>
+              <textarea placeholder="Who is this for? Say as much or as little as you like. We'll read it on air."></textarea>
+            </div>
+            <div class="form-row">
+              <label>Beacon Club Member Code <span style="font-weight:300; font-size:10px; letter-spacing:0;">(optional)</span></label>
+              <input type="text" id="member-code" placeholder="Members only — leave blank if not applicable" autocomplete="off">
+              <div class="hint">Beacon Club members receive priority airtime and access to the archive. Not a member? <a onclick="showPage('about')" style="color:var(--sky); cursor:pointer;">Learn more.</a></div>
+            </div>
+            <button type="submit" class="form-submit">Send Request →</button>
+          </form>
+
+          <div class="response-msg normal" id="response-normal">
+            ✓ Your request has been received. Dedications air during The Overnight (midnight–6am) and Shore Lunch Hour. Thank you for listening.
+          </div>
+
+          <div class="response-msg success" id="response-success">
+            <div style="color:#00ff41; font-size:11px; letter-spacing:3px; margin-bottom:12px;">— SIGNAL RECEIVED —</div>
+            <p>Member authentication confirmed.</p>
+            <p>You have reached the correct frequency.</p>
+            <p>The Archive is waiting.</p>
+            <br>
+            <div style="border:1px solid #00ff4133; padding:16px; background:rgba(0,255,65,0.03);">
+              <div style="font-size:10px; color:#00ff4166; letter-spacing:3px; margin-bottom:10px;">TRANSMISSION COORDINATES</div>
+              <div style="color:#aaffcc; margin-bottom:6px;">hidden.lumintrials.com/vault</div>
+              <div style="color:#00ff4166; font-size:11px;">Access requires all four to arrive together.<br>The inscription is complete. The Archive grows.</div>
+            </div>
+            <br>
+            <div style="color:#00ff4144; font-size:10px;">This message will not repeat. The frequency closes at dawn.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="card">
+        <div class="card-header">REQUEST HOURS</div>
+        <div class="card-body">
+          <div style="font-size:13px; line-height:2;">
+            <strong>The Overnight</strong><br>
+            <span style="color:var(--muted); font-size:12px;">Daily midnight–6am</span><br>
+            <strong>Shore Lunch Hour</strong><br>
+            <span style="color:var(--muted); font-size:12px;">Mon–Fri noon–3pm</span><br>
+            <strong>Harbour Frequency</strong><br>
+            <span style="color:var(--muted); font-size:12px;">Sat 11pm–midnight</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">BEACON CLUB</div>
+        <div class="card-body">
+          <p style="font-size:12px; color:var(--muted); line-height:1.7;">Beacon Club members receive priority request handling, access to the archive, and the station's monthly transmission log.</p>
+          <p style="font-size:12px; color:var(--muted); line-height:1.7; margin-top:8px;">Membership is not applied for. The station extends invitations when the frequency is right.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════ SIGNAL (HIDDEN) -->
+<div class="page" id="page-signal">
+  <div class="signal-screen">
+    <div class="signal-header">
+      <div class="signal-label">WLMN 84.7 · RESTRICTED TRANSMISSION</div>
+      <div class="signal-title">THE ARCHIVE</div>
+      <div style="font-size:12px; color:#00ff4166; margin-top:4px;">Signal authenticated. Four bearers confirmed.</div>
+    </div>
+    <div class="signal-body">
+      <p>You have reached the end of the first inscription.</p>
+      <p>Aldric Voss carved these four words into the chamber wall in November of 1847. He did not know he was the last in a line of keepers stretching back further than his records could reach. He only knew that the four roles had converged again, as they always do.</p>
+      <p>The Archive grows with each generation. Your names have been added.</p>
+      <div class="signal-coords">
+        <div class="coord-label">INSCRIPTION — CONFIRMED SEQUENCE</div>
+        <div class="coord">LIGHT &nbsp;·&nbsp; MAP &nbsp;·&nbsp; SEVENTEEN &nbsp;·&nbsp; ECHO</div>
+      </div>
+      <p>The lighthouse at Hook Head has burned since 800 AD. The monks who kept it never asked who was watching from the sea. They kept the flame because the darkness returns what you give it.</p>
+      <p>Rest. The next transmission will find you when it is ready.</p>
+      <p style="color:#00ff4166;">— The Lightkeeper <span class="signal-blink">_</span></p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>WLMN 84.7 The Beacon</h4>
+        <p>Independent coastal community radio. No algorithms. No interruptions. Just the signal.</p>
+        <p style="margin-top:10px;">Broadcasting continuously from the north headland. Signal strength varies with atmospheric conditions. On certain nights, the range is considerably further than our license technically permits.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Programming</h4>
+        <a onclick="showPage('schedule')">Weekly Schedule</a>
+        <a onclick="showPage('dedications')">Dedications</a>
+        <a onclick="showPage('request')">Song Requests</a>
+        <a onclick="showPage('about')">The Archive Hour</a>
+      </div>
+      <div class="footer-col">
+        <h4>Station</h4>
+        <a onclick="showPage('about')">Our History</a>
+        <a onclick="showPage('advertisers')">Sponsors</a>
+        <a href="mailto:contact@wlmn847radio.com">Contact</a>
+        <a onclick="showPage('about')">Beacon Club</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© WLMN 84.7 The Beacon · Est. 1847 · Licensed by the Order of Signal Preservation · All transmissions logged</span>
+      <span>wlmn847radio.com</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function showDay(day, el) {
+    document.querySelectorAll('.day-sched').forEach(d => d.classList.remove('active'));
+    document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('day-' + day).classList.add('active');
+    el.classList.add('active');
+  }
+
+  function handleRequest(e) {
+    e.preventDefault();
+    const code = document.getElementById('member-code').value.trim().toUpperCase();
+    const validCode = 'LIGHT MAP SEVENTEEN ECHO';
+    if (code === validCode) {
+      document.getElementById('response-success').style.display = 'block';
+      document.getElementById('response-normal').style.display = 'none';
+    } else {
+      document.getElementById('response-normal').style.display = 'block';
+      document.getElementById('response-success').style.display = 'none';
+    }
+  }
+
+  // Hash routing — /signal accessible via #signal
+  function checkHash() {
+    const hash = window.location.hash.replace('#', '');
+    if (hash === 'signal') showPage('signal');
+  }
+  window.addEventListener('hashchange', checkHash);
+  checkHash();
+</script>
+
+</body>
+</html>
